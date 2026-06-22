@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikraman P — Sales & Marketing Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0A1F33;
+    --navy-900:#102A43;
+    --navy-800:#1E3A5F;
+    --navy-700:#2C4A6E;
+    --gold:#B8862F;
+    --gold-light:#D7AE5C;
+    --paper:#F7F8FA;
+    --card:#FFFFFF;
+    --ink:#1B2430;
+    --slate:#5B6B7C;
+    --line:#E2E6EA;
+    --maxw:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:600;color:var(--navy-950);}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,248,250,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--maxw);margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Source Serif 4',serif;font-weight:600;font-size:1.05rem;color:var(--navy-950);
+  }
+  .brand .badge{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--navy-950);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.5px;
+  }
+  nav.links{display:flex;gap:28px;}
+  nav.links a{
+    font-size:0.86rem;color:var(--slate);font-weight:500;
+    letter-spacing:0.02em;
+    position:relative;padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:width .25s ease;
+  }
+  nav.links a:hover{color:var(--navy-950);}
+  nav.links a:hover::after{width:100%;}
+  @media (max-width:680px){ nav.links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg,var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+    color:#EDF1F5;
+    overflow:hidden;
+    padding:96px 0 84px;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;
+  }
+  @media (max-width:800px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--gold-light);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold-light);display:inline-block;}
+
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,3.6rem);
+    color:#FFFFFF;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin-bottom:14px;
+  }
+  .hero .role{
+    font-size:1.05rem;color:#C9D4DE;font-weight:500;margin-bottom:22px;
+  }
+  .hero .summary{
+    color:#AFC0CE;max-width:520px;font-size:0.98rem;margin-bottom:30px;
+  }
+  .contact-strip{
+    display:flex;flex-wrap:wrap;gap:18px 28px;font-size:0.86rem;color:#CBD6E0;
+  }
+  .contact-strip a{display:flex;align-items:center;gap:8px;transition:color .2s ease;}
+  .contact-strip a:hover{color:var(--gold-light);}
+  .contact-strip svg{flex-shrink:0;}
+
+  .hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:3px;
+    font-size:0.88rem;font-weight:600;letter-spacing:0.01em;
+    transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gold);color:var(--navy-950);}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+  .btn-ghost{border-color:rgba(255,255,255,0.35);color:#EDF1F5;}
+  .btn-ghost:hover{border-color:var(--gold-light);color:var(--gold-light);transform:translateY(-1px);}
+
+  /* monogram panel */
+  .id-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:6px;
+    padding:34px 28px;
+    text-align:center;
+    position:relative;
+  }
+  .id-card .ring{
+    width:120px;height:120px;border-radius:50%;
+    margin:0 auto 18px;
+    border:1.5px solid var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Source Serif 4',serif;font-size:2.4rem;color:#FFFFFF;
+    background:radial-gradient(circle at 30% 25%, rgba(184,134,47,0.25), rgba(255,255,255,0.02));
+  }
+  .id-card .name{font-family:'Source Serif 4',serif;font-size:1.05rem;color:#fff;margin-bottom:4px;}
+  .id-card .title{font-size:0.78rem;color:var(--gold-light);font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
+  .id-card hr{border:none;border-top:1px solid rgba(255,255,255,0.14);margin:18px 0;}
+  .id-card .meta{font-size:0.78rem;color:#AFC0CE;text-align:left;}
+  .id-card .meta div{display:flex;justify-content:space-between;padding:5px 0;}
+  .id-card .meta span:first-child{color:#7E93A6;}
+
+  /* ascending trend line behind hero */
+  .trend-svg{
+    position:absolute;inset:0;width:100%;height:100%;z-index:1;
+    opacity:0.55;
+  }
+  .trend-path{
+    stroke:var(--gold);
+    stroke-width:2;
+    fill:none;
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2.2s ease forwards .3s;
+  }
+  .trend-dot{
+    fill:var(--gold-light);
+    opacity:0;
+    animation:fadeIn .6s ease forwards 2.3s;
+  }
+  @keyframes draw{ to{stroke-dashoffset:0;} }
+  @keyframes fadeIn{ to{opacity:1;} }
+
+  @media (prefers-reduced-motion: reduce){
+    .trend-path{animation:none;stroke-dashoffset:0;}
+    .trend-dot{animation:none;opacity:1;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:80px 0;}
+  .section-head{margin-bottom:40px;max-width:640px;}
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-label::before{content:"";width:18px;height:1px;background:var(--gold);}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.1rem);}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none;} }
+
+  /* Summary */
+  .summary-card{
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:4px;padding:30px 34px;font-size:1.02rem;color:var(--ink);
+    box-shadow:0 1px 2px rgba(16,42,67,0.04);
+  }
+
+  /* Experience timeline */
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{
+    content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;
+    background:var(--line);
+  }
+  .tl-item{position:relative;margin-bottom:48px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-32px;top:4px;width:13px;height:13px;border-radius:50%;
+    background:var(--card);border:2px solid var(--gold);
+  }
+  .tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .tl-role{font-family:'Source Serif 4',serif;font-size:1.25rem;color:var(--navy-950);}
+  .tl-period{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--slate);
+    background:#EFF2F5;padding:4px 10px;border-radius:3px;white-space:nowrap;}
+  .tl-org{font-size:0.92rem;color:var(--gold);font-weight:600;margin-bottom:14px;}
+  .tl-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .tl-list li{position:relative;padding-left:18px;font-size:0.95rem;color:#3A4452;}
+  .tl-list li::before{
+    content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--slate);
+  }
+
+  /* Education */
+  .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:800px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px 22px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .edu-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .edu-card .deg{font-family:'Source Serif 4',serif;font-size:1.08rem;color:var(--navy-950);margin-bottom:6px;}
+  .edu-card .inst{font-size:0.86rem;color:var(--slate);margin-bottom:14px;}
+  .edu-card .stat{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--line);padding-top:12px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--navy-800);
+  }
+  .edu-card .stat .score{color:var(--gold);font-weight:600;}
+
+  /* Skills */
+  .skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media (max-width:680px){ .skills-cols{grid-template-columns:1fr;} }
+  .skill-group h3{font-size:0.78rem;font-family:'IBM Plex Mono',monospace;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--slate);margin-bottom:16px;font-weight:500;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:20px;
+    font-size:0.86rem;color:var(--navy-900);font-weight:500;
+    transition:all .2s ease;
+  }
+  .chip:hover{border-color:var(--gold);background:#FFFBF2;color:var(--navy-950);}
+
+  /* Languages */
+  .lang-row{display:flex;gap:40px;flex-wrap:wrap;}
+  .lang-item{flex:1;min-width:220px;}
+  .lang-top{display:flex;justify-content:space-between;font-size:0.92rem;margin-bottom:8px;}
+  .lang-top .lvl{color:var(--slate);font-size:0.8rem;font-family:'IBM Plex Mono',monospace;}
+  .meter{height:6px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .meter span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    border-radius:4px;width:0;transition:width 1.1s ease;}
+  .meter span.in{width:var(--w);}
+
+  /* Beyond work / personal */
+  .beyond{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;
+  }
+  @media (max-width:800px){ .beyond{grid-template-columns:1fr;} }
+  .personal-list{display:flex;flex-direction:column;gap:14px;}
+  .personal-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:0.92rem;}
+  .personal-row span:first-child{color:var(--slate);}
+  .personal-row span:last-child{color:var(--navy-950);font-weight:500;text-align:right;}
+  .hobby-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .hobby-tags .chip{border-radius:4px;}
+
+  /* Contact / footer */
+  footer{
+    background:var(--navy-950);color:#CBD6E0;padding:64px 0 36px;
+  }
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:40px;}
+  footer h2{color:#fff;font-size:1.7rem;max-width:420px;}
+  .footer-contacts{display:flex;flex-direction:column;gap:14px;font-size:0.92rem;}
+  .footer-contacts a{display:flex;align-items:center;gap:10px;transition:color .2s ease;}
+  .footer-contacts a:hover{color:var(--gold-light);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.12);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:0.78rem;color:#6E859A;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <div class="brand"><span class="badge">VP</span> Vikraman P</div>
+    <nav class="links">
+      <a href="#summary">Summary</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="trend-svg" viewBox="0 0 1080 480" preserveAspectRatio="none" aria-hidden="true">
+    <path class="trend-path" d="M -20 420 L 160 360 L 340 380 L 520 260 L 700 290 L 880 140 L 1100 70" />
+    <circle class="trend-dot" cx="1100" cy="70" r="6"></circle>
+  </svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Sales &amp; Marketing Professional</div>
+        <h1>Vikraman&nbsp;P</h1>
+        <p class="role">BE Graduate (Mechanical Engineering) — Sales, Client Relations &amp; Financial Services</p>
+        <p class="summary">Results-driven graduate with hands-on experience in sales, customer relationship management, and financial services — built on a track record of managing client accounts, driving brand awareness, and delivering attentive customer support.</p>
+        <div class="contact-strip">
+          <a href="tel:9344939849"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +91 93449 39849</a>
+          <a href="mailto:vickyvikraman03@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6L12 13 2 6"/><path d="M2 6h20v12H2z"/></svg> vickyvikraman03@gmail.com</a>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Attur, Salem, Tamil Nadu</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:vickyvikraman03@gmail.com">Email Me</a>
+          <a class="btn btn-ghost" href="tel:9344939849">Call Now</a>
+        </div>
+      </div>
+      <div class="id-card">
+        <div class="ring">VP</div>
+        <div class="name">Vikraman P</div>
+        <div class="title">SALES &amp; MARKETING</div>
+        <hr>
+        <div class="meta">
+          <div><span>Location</span><span style="color:#EDF1F5">Salem, TN</span></div>
+          <div><span>Education</span><span style="color:#EDF1F5">BE Mechanical</span></div>
+          <div><span>Experience</span><span style="color:#EDF1F5">2+ Years</span></div>
+          <div><span>Languages</span><span style="color:#EDF1F5">English, Tamil</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="section-label">Profile</div>
+      <h2>Professional Summary</h2>
+    </div>
+    <div class="summary-card">
+      Results-driven BE Graduate with hands-on experience in sales, customer relationship management, and financial services. Proven ability to manage client accounts, drive brand awareness, and deliver excellent customer support. Seeking an entry-level role in Marketing or Finance to leverage strong communication skills and market research expertise.
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:#EFF2F5;">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="section-label">Career</div>
+      <h2>Work Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">Sales Executive</span>
+          <span class="tl-period">AUG 2023 – FEB 2025</span>
+        </div>
+        <div class="tl-org">Sixty Four Squares Interiors &amp; Exteriors</div>
+        <ul class="tl-list">
+          <li>Managed end-to-end sales cycle for interior and exterior design products</li>
+          <li>Built and maintained client relationships to achieve monthly sales targets</li>
+          <li>Conducted product presentations and site visits to potential customers</li>
+          <li>Coordinated with design and operations teams for on-time project delivery</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">Relationship Officer</span>
+          <span class="tl-period">1 YEAR</span>
+        </div>
+        <div class="tl-org">SBICAP Securities Ltd.</div>
+        <ul class="tl-list">
+          <li>Managed client relationships and ensured high customer satisfaction</li>
+          <li>Assisted clients in understanding and investing in financial products</li>
+          <li>Provided after-sales support and resolved customer queries for financial services</li>
+          <li>Maintained detailed records of client interactions and follow-ups</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="section-label">Academics</div>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="deg">BE, Mechanical Engineering</div>
+        <div class="inst">Tagore Institute of Engineering and Technology</div>
+        <div class="stat"><span>2018 – 2022</span><span class="score">CGPA 7.90</span></div>
+      </div>
+      <div class="edu-card">
+        <div class="deg">HSC</div>
+        <div class="inst">Green Park Matric Higher Secondary School</div>
+        <div class="stat"><span>2018</span><span class="score">70%</span></div>
+      </div>
+      <div class="edu-card">
+        <div class="deg">SSLC</div>
+        <div class="inst">Green Park Matric Higher Secondary School</div>
+        <div class="stat"><span>2016</span><span class="score">85%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:#EFF2F5;">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="section-label">Capabilities</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-cols">
+      <div class="skill-group">
+        <h3>Client &amp; Sales</h3>
+        <div class="chip-row">
+          <span class="chip">Sales &amp; Client Relationship Management</span>
+          <span class="chip">Market Research &amp; Brand Awareness</span>
+          <span class="chip">Verbal &amp; Written Communication</span>
+          <span class="chip">Time Management &amp; Leadership</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Operations &amp; Tools</h3>
+        <div class="chip-row">
+          <span class="chip">Team Collaboration</span>
+          <span class="chip">Customer Support &amp; Query Resolution</span>
+          <span class="chip">MS Office (Word, Excel, PowerPoint)</span>
+          <span class="chip">Photography &amp; Visual Content Creation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="section-label">Communication</div>
+      <h2>Languages</h2>
+    </div>
+    <div class="lang-row">
+      <div class="lang-item">
+        <div class="lang-top"><span>English</span><span class="lvl">PROFESSIONAL</span></div>
+        <div class="meter"><span style="--w:85%"></span></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-top"><span>Tamil</span><span class="lvl">NATIVE</span></div>
+        <div class="meter"><span style="--w:100%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond" style="background:#EFF2F5;">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="section-label">Personal</div>
+      <h2>Beyond Work</h2>
+    </div>
+    <div class="beyond">
+      <div class="personal-list">
+        <div class="personal-row"><span>Date of Birth</span><span>04 April 2001</span></div>
+        <div class="personal-row"><span>Nationality</span><span>Indian</span></div>
+        <div class="personal-row"><span>Based In</span><span>Attur, Salem, Tamil Nadu</span></div>
+      </div>
+      <div>
+        <h3 style="font-size:0.78rem;font-family:'IBM Plex Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);margin-bottom:16px;font-weight:500;">Hobbies</h3>
+        <div class="hobby-tags">
+          <span class="chip">Photography</span>
+          <span class="chip">Playing</span>
+          <span class="chip">News Watching</span>
+          <span class="chip">Photo Editing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <h2>Let&#8217;s connect and talk about your next sales or client&#8209;relations hire.</h2>
+      <div class="footer-contacts">
+        <a href="tel:9344939849"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +91 93449 39849</a>
+        <a href="mailto:vickyvikraman03@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6L12 13 2 6"/><path d="M2 6h20v12H2z"/></svg> vickyvikraman03@gmail.com</a>
+        <span style="display:flex;align-items:center;gap:10px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 2/269, West Pananthoppu, Ramanayakkan Palayam, Attur, Salem – 636108</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Vikraman P</span>
+      <span>Sales &amp; Marketing Professional · Salem, Tamil Nadu</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal for sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Language meters animate in
+  const meters = document.querySelectorAll('.meter span');
+  const mio = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); mio.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  meters.forEach(m => mio.observe(m));
+</script>
+
+</body>
+</html>
